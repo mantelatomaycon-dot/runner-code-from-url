@@ -8,18 +8,15 @@
 <body>
 <script>
 (function(){
-  const path = window.location.pathname;
+  const path = window.location.pathname.replace(/\/+$/, "");
   const search = window.location.search;
 
-  if (path.endsWith("/")) {
-    const noSlash = path.slice(0, -1);
-    history.replaceState(null, "", noSlash + search);
-  }
-
   if (!search.includes("code=")) {
-    history.replaceState(null, "", "/runner-code-from-url/execute?code=");
+    history.replaceState(null, "", path + "?code=");
     return;
   }
+
+  history.replaceState(null, "", path + search);
 
   const match = search.match(/code=([^&]*)/);
   if (!match || !match[1]) return;
